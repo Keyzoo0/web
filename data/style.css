@@ -1,0 +1,124 @@
+:root {
+  --bg: #0f1419;
+  --card: #1a2129;
+  --line: #2a3540;
+  --text: #e4e7eb;
+  --muted: #8b97a3;
+  --accent: #4cc9f0;
+  --ok: #4ade80;
+  --warn: #fbbf24;
+  --danger: #f87171;
+  --sp-line: #fbbf24;
+  --rpm-line: #4cc9f0;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+}
+
+header {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #131820;
+}
+header h1 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: .3px; }
+.badges { display: flex; gap: 8px; }
+.badge {
+  padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  border: 1px solid var(--line);
+}
+.state-stop  { background: #2a3540; color: var(--muted); }
+.state-run   { background: rgba(74,222,128,.15); color: var(--ok); border-color: rgba(74,222,128,.4); }
+.state-pause { background: rgba(251,191,36,.15); color: var(--warn); border-color: rgba(251,191,36,.4); }
+.mode-auto    { background: rgba(76,201,240,.15); color: var(--accent); border-color: rgba(76,201,240,.4); }
+.mode-manual  { background: rgba(251,191,36,.15); color: var(--warn); border-color: rgba(251,191,36,.4); }
+.estop-off { background: #2a3540; color: var(--muted); }
+.estop-on  { background: rgba(248,113,113,.2); color: var(--danger); border-color: rgba(248,113,113,.5); }
+
+main {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  padding: 14px;
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.card h2 { margin: 0 0 12px; font-size: 14px; color: var(--muted); text-transform: uppercase; letter-spacing: 1.2px; font-weight: 600; }
+
+.big .row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.big-metric { text-align: center; }
+.big-metric .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+.big-metric .value { font-size: 42px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 4px; }
+.big-metric:first-child .value { color: var(--accent); }
+.big-metric:nth-child(2) .value { color: var(--sp-line); }
+
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+.row:last-child { margin-bottom: 0; }
+.row label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); flex: 1; min-width: 110px; }
+input, select {
+  background: #0f1419; color: var(--text);
+  border: 1px solid var(--line); border-radius: 6px;
+  padding: 8px 10px; font-size: 15px; font-family: inherit;
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+}
+input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+
+.btn {
+  background: #2a3540; color: var(--text);
+  border: 1px solid var(--line); border-radius: 6px;
+  padding: 9px 16px; font-size: 14px; font-weight: 600;
+  cursor: pointer; transition: filter .1s;
+}
+.btn:hover { filter: brightness(1.15); }
+.btn:active { filter: brightness(.9); }
+.btn.primary { background: var(--ok); color: #062815; border-color: transparent; }
+.btn.danger  { background: var(--danger); color: #2c0a0a; border-color: transparent; }
+.btn.warn    { background: var(--warn); color: #2a1d00; border-color: transparent; }
+.btn.ghost   { background: transparent; border-color: var(--line); color: var(--muted); }
+.buttons     { gap: 8px; }
+.buttons .btn { flex: 1; min-width: 110px; }
+
+#chart {
+  width: 100%; height: 220px;
+  background: #0c1117;
+  border: 1px solid var(--line); border-radius: 6px;
+  display: block;
+}
+.legend { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-top: 6px; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+.dot.rpm { background: var(--rpm-line); }
+.dot.sp  { background: var(--sp-line); }
+
+.hint { color: var(--muted); font-size: 12px; margin: 6px 0 0; }
+
+footer {
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  padding: 14px;
+  border-top: 1px solid var(--line);
+  margin-top: 8px;
+}
+.sep { margin: 0 8px; }
+
+@media (max-width: 540px) {
+  .big-metric .value { font-size: 32px; }
+  .big .row { gap: 8px; }
+}

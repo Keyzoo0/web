@@ -1,0 +1,17 @@
+# Arduino build artifacts
+build/
+*.hex
+*.bin
+*.elf
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+
+# Arduino IDE
+*.ino.cpp
+*.ino.with_bootloader.hex
+*.ino.merged.bin

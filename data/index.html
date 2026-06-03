@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Sistem Chooper — Web Console</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header>
+  <h1>Sistem Chooper</h1>
+  <div class="badges">
+    <span id="badge-state" class="badge state-stop">STOP</span>
+    <span id="badge-mode"  class="badge mode-auto">AUTO</span>
+    <span id="badge-estop" class="badge estop-off">ESTOP OK</span>
+  </div>
+</header>
+
+<main>
+
+  <section class="card big">
+    <div class="row">
+      <div class="big-metric">
+        <div class="label">RPM Aktual</div>
+        <div id="m-rpm" class="value">0</div>
+      </div>
+      <div class="big-metric">
+        <div class="label">Setpoint</div>
+        <div id="m-sp" class="value">0</div>
+      </div>
+      <div class="big-metric">
+        <div class="label">PWM</div>
+        <div id="m-pwm" class="value">0</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Grafik RPM</h2>
+    <canvas id="chart" width="640" height="220"></canvas>
+    <div class="legend">
+      <span><i class="dot rpm"></i> Actual</span>
+      <span><i class="dot sp"></i> Setpoint</span>
+      <span>Window: 60 detik</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Kontrol</h2>
+    <div class="row buttons">
+      <button id="btn-start"   class="btn primary">START</button>
+      <button id="btn-stop"    class="btn danger">STOP</button>
+      <button id="btn-resume"  class="btn warn">RESUME</button>
+      <button id="btn-restart" class="btn ghost">RESTART ESP</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Setpoint &amp; Mode</h2>
+    <div class="row">
+      <label>Setpoint RPM (100&ndash;1500)
+        <input id="in-sp" type="number" min="100" max="1500" step="10">
+      </label>
+      <button id="btn-set-sp" class="btn">Simpan</button>
+    </div>
+    <div class="row">
+      <label>Manual PWM (0&ndash;1023)
+        <input id="in-pwm" type="number" min="0" max="1023" step="10">
+      </label>
+      <button id="btn-set-pwm" class="btn">Simpan</button>
+    </div>
+    <div class="row">
+      <label>Mode kontrol
+        <select id="in-mode">
+          <option value="auto">AUTO (PID)</option>
+          <option value="manual">MANUAL (PWM)</option>
+        </select>
+      </label>
+      <button id="btn-set-mode" class="btn">Simpan</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Tuning PID</h2>
+    <div class="row">
+      <label>Kp <input id="in-kp" type="number" min="0.1" max="10" step="0.1"></label>
+      <label>Ki <input id="in-ki" type="number" min="0"   max="5"  step="0.05"></label>
+      <label>Kd <input id="in-kd" type="number" min="0"   max="2"  step="0.01"></label>
+      <button id="btn-set-pid" class="btn">Simpan</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Kalibrasi RPM</h2>
+    <div class="row">
+      <label>Calib factor (0.1&ndash;5.0)
+        <input id="in-calib" type="number" min="0.1" max="5.0" step="0.001">
+      </label>
+      <button id="btn-set-calib" class="btn">Simpan</button>
+    </div>
+    <p class="hint">calib_baru = calib_lama × (tacho_aktual / rpm_terbaca)</p>
+  </section>
+
+</main>
+
+<footer>
+  <span id="net">connecting...</span>
+  <span class="sep">·</span>
+  <span>Sistem Chooper RTOS Edition</span>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
